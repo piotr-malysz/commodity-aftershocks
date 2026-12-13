@@ -28,6 +28,14 @@ The gain of the split model is concentrated where it differs: in the 20 days aft
 about ten times more per day than on other days. About half of all 3-sigma days are triggered by earlier ones (ETAS
 branching ratio 0.50), but an expanding-window GARCH already knows that.
 
+![Aftershocks: data against simulated models](results/jump/aftershocks.png)
+
+*Excess rate of 2-sigma days after a 4-sigma move: the data against GJR-t and the two jump models.*
+
+![Variance response to a large move](results/jump/impulse_response.png)
+
+*Variance response to a 5-sigma drop in the median market, and which moves the model reads as jumps.*
+
 ## How it was done
 
 - **Part 1, aftershocks:** Omori-style profiles after declustered 4-sigma days against 200 simulated GJR and FIGARCH
@@ -42,17 +50,6 @@ branching ratio 0.50), but an expanding-window GARCH already knows that.
 - [DETAILS.md](DETAILS.md): data, all commands and options, and each part's method, results, figures and
   limitations, with references
 - `results/aftershocks/`, `results/jump/`, `results/arji/`: one `summary.md` per part
-
-## Quick start
-
-```bash
-pip install -e .                       # or pip install -r requirements-lock.txt for the tested versions
-cvol download
-cvol aftershocks profiles && cvol aftershocks summary     # part 1
-cvol jump fit && cvol jump forecast && cvol jump summary  # part 2
-cvol arji fit && cvol arji forecast && cvol arji summary  # part 3
-pytest
-```
 
 ## Data and licence
 
