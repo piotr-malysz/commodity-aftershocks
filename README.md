@@ -11,18 +11,18 @@ model, and a self-exciting jump probability fits better in sample but does not f
 
 ## Key results
 
-33 roll-adjusted commodity futures, 1970 to July 2026; walk-forward forecasts 1995-2026 (222,731 market-days); every
+33 roll-adjusted commodity futures, 1970 to July 2026; walk-forward forecasts 1995-2026 (223,465 market-days); every
 result also holds for the 21 markets without daily price limits.
 
 | Measure | Result |
 |---|---|
-| Excess rate of 2-sigma days in the 20 days after a 4-sigma drop: data / GJR-t / split jump GARCH | 0.086 / 0.133 / **0.089** |
+| Excess rate of 2-sigma days in the 20 days after a 4-sigma drop: data / GJR-t / split jump GARCH | 0.086 / 0.132 / **0.090** |
 | Aftershock decay | close to a power law, exponent about 0.2-0.3 (earthquakes: about 1) |
-| Half-life of the jump channel / diffusion channel (median market) | 2.6 / 55 days |
+| Half-life of the jump channel / diffusion channel (median market) | 2.5 / 55 days |
 | Split channel against a single channel, LR test at 5 % | rejects the single channel in 32 of 33 markets |
-| Out-of-sample QLIKE, split model against GJR-t | better, DM t = 4.3; log score DM t = 3.2 |
-| ETAS term added to an expanding-window GJR-t, log-loss gain | -0.01 % (DM t = -0.40) |
-| Self-exciting against constant jump probability: in sample / out of sample | rejected constant in 29 of 33 markets / no better (log score DM t = -0.58) |
+| Out-of-sample QLIKE, split model against GJR-t | better, DM t = 4.2; log score DM t = 3.2 |
+| ETAS term added to an expanding-window GJR-t, log-loss gain | -0.01 % (DM t = -0.39) |
+| Self-exciting against constant jump probability: in sample / out of sample | rejected constant in 29 of 33 markets / no better (log score DM t = 0.01) |
 
 The gain of the split model is concentrated where it differs: in the 20 days after a large move its log score improves
 about ten times more per day than on other days. About half of all 3-sigma days are triggered by earlier ones (ETAS
@@ -55,4 +55,5 @@ branching ratio 0.50), but an expanding-window GARCH already knows that.
 
 Daily excess-return indices of first generic futures from Artur Sepp's
 [TrendFollowingSystems](https://github.com/ArturSepp/TrendFollowingSystems), downloaded at run time from a pinned
-commit, checked against a SHA-256 hash and not redistributed. Code: MIT.
+commit, checked against a SHA-256 hash and not redistributed. The missing roll days of WTI, RBOB and ULSD are filled
+from the EIA's futures settlements. Code: MIT.

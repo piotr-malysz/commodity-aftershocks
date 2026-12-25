@@ -26,6 +26,9 @@ cvol = "commodity_vol.cli:main"
 [tool.setuptools]
 packages = ["commodity_vol", "commodity_vol.aftershocks", "commodity_vol.jump", "commodity_vol.arji"]
 
+[tool.setuptools.package-data]
+commodity_vol = ["roll_returns.csv"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

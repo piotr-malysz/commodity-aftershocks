@@ -17,7 +17,7 @@ def _log(msg: str) -> None:
 
 def _returns(args) -> pd.DataFrame:
     path = data.download(Path(args.data))
-    returns = data.log_returns(data.load_prices(path), start=args.start)
+    returns = data.fill_roll_days(data.log_returns(data.load_prices(path), start=args.start), data.roll_returns())
     if args.markets:
         returns = returns[[c for c in returns.columns if c.split()[0] in args.markets or c in args.markets]]
     return returns
